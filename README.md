@@ -30,7 +30,7 @@ We chose a modern, scalable stack to ensure the project "actually works":
 
 Deployment: Vercel
 
-🚀 LIVE LINK: https://adaptfit-3a47.vercel.app/
+
 
 
 
@@ -38,8 +38,7 @@ Follow these steps to run AdaptFit locally in under 2 minutes:
 
 **1. Clone the Repository**
 
-bash
-git clone https://github.com/akashmithilesh22-droid/ADAPTFIT.git
+
 
 cd adaptfit
 
