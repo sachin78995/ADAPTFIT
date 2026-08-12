@@ -1,19 +1,11 @@
 import { createClient } from '@supabase/supabase-js'
 import type { AIWorkoutPlan, AIDietPlan, AIRecoveryPlan } from '@/lib/services/groq-ai-service'
 import type { OnboardingData } from '@/app/(app)/onboarding/page'
-import { getMockSupabaseClient } from './mock-supabase'
 
-const isMock =
-  !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  process.env.NEXT_PUBLIC_SUPABASE_URL.includes('vqmmcvreyyibiphsdscf') ||
-  process.env.NEXT_PUBLIC_SUPABASE_URL.includes('your-project')
-
-export const supabase = isMock
-  ? (getMockSupabaseClient() as any)
-  : createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    )
+export const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+)
 
 export async function saveOnboardingData(userId: string, data: OnboardingData) {
   const payload = {

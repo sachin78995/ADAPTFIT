@@ -38,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Subscribe to auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event: any, session: Session | null) => {
+      async (event, session) => {
         setSession(session)
         setUser(session?.user ?? null)
         setIsLoading(false)

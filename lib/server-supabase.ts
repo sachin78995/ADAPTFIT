@@ -1,6 +1,5 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import { NextRequest } from 'next/server'
-import { getMockSupabaseClient } from './mock-supabase'
 
 /**
  * Creates a Supabase client that is authenticated as the calling user.
@@ -11,15 +10,6 @@ import { getMockSupabaseClient } from './mock-supabase'
  * authenticated user without needing a service-role key.
  */
 export function createAuthenticatedClient(req: NextRequest): SupabaseClient {
-  const isMock =
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL.includes('vqmmcvreyyibiphsdscf') ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL.includes('your-project')
-
-  if (isMock) {
-    return getMockSupabaseClient() as any
-  }
-
   const authHeader = req.headers.get('authorization') ?? ''
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : ''
 
