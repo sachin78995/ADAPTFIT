@@ -2,9 +2,16 @@ import { createClient } from '@supabase/supabase-js'
 import type { AIWorkoutPlan, AIDietPlan, AIRecoveryPlan } from '@/lib/services/groq-ai-service'
 import type { OnboardingData } from '@/app/(app)/onboarding/page'
 
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+if (!supabaseUrl || !supabaseKey) {
+  console.error('Missing Supabase environment variables. Please add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to your environment.')
+}
+
 export const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  supabaseUrl || '',
+  supabaseKey || ''
 )
 
 export async function saveOnboardingData(userId: string, data: OnboardingData) {
